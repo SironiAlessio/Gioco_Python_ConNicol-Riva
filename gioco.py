@@ -94,3 +94,38 @@ def schermata_squadra():
     canvas.create_rectangle(280, 520, 520, 570, fill="#075b3b", outline="#D4AF37", width=2, tags="conferma")
     canvas.create_text(400, 545, text="CONFERMA SQUADRA", fill="white", font=("Arial", 14, "bold"), tags="conferma")
     immagini_logo, immagini_sfondo = {}, {}
+
+    def aggiorna():
+        squadra = squadre[indice_squadra]
+        try:
+            if indice_squadra not in immagini_logo:
+                immagini_logo[indice_squadra] = carica_immagine(squadra["logo"], (250, 250))
+                immagini_sfondo[indice_squadra] = carica_immagine(squadra["sfondo"], (800, 600), True)
+            canvas.itemconfig(sfondo_id, image=immagini_sfondo[indice_squadra])
+            canvas.itemconfig(logo_id, image=immagini_logo[indice_squadra])
+        except Exception as errore:
+            canvas.itemconfig(sfondo_id, image="")
+            canvas.configure(bg="#102c2a")
+            print("Immagine squadra non caricata:", errore)
+        canvas.itemconfig(nome_id, text=squadra["nome"])
+        canvas.itemconfig(contatore, text=f"{indice_squadra + 1} / {len(squadre)}")
+ 
+    def cambia(direzione):
+        global indice_squadra
+        indice_squadra = (indice_squadra + direzione) % len(squadre)
+        aggiorna()
+ 
+    def conferma(event=None):
+        global squadra_avversaria
+        squadra_avversaria = squadre[indice_squadra]["nome"]
+        canvas.destroy()
+        partita()
+ 
+    canvas.tag_bind("indietro", "<Button-1>", lambda e: cambia(-1))
+    canvas.tag_bind("avanti", "<Button-1>", lambda e: cambia(1))
+    canvas.tag_bind("conferma", "<Button-1>", conferma)
+    canvas.bind("<Left>", lambda e: cambia(-1))
+    canvas.bind("<Right>", lambda e: cambia(1))
+    canvas.bind("<Return>", conferma)
+    canvas.focus_set()
+    aggiorna()
