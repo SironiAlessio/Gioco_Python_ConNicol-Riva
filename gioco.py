@@ -46,3 +46,24 @@ def stop_audio():
     if audio_disponibile:
         for alias in ALIASES:
             mci(f"stop {alias}", None, 0, None)
+
+# -------------------- IMMAGINI --------------------
+def carica_immagine(nome, dimensione=None, ritaglia=False):
+    with Image.open(CARTELLA / nome) as img:
+        img = img.convert("RGBA")
+        if dimensione:
+            img = ImageOps.fit(img, dimensione) if ritaglia else ImageOps.contain(img, dimensione)
+        return ImageTk.PhotoImage(img)
+ 
+# -------------------- SCHERMATA INIZIALE --------------------
+iniziale = tk.Canvas(finestra, width=800, height=600, highlightthickness=0)
+iniziale.pack(fill="both", expand=True)
+try:
+    immagine_iniziale = carica_immagine("Immagine 2 generata.png", (800, 600), True)
+    iniziale.create_image(0, 0, image=immagine_iniziale, anchor="nw")
+except Exception as errore:
+    iniziale.configure(bg="#071916")
+    print("Immagine iniziale non caricata:", errore)
+iniziale.create_text(390, 50, text="SOCCER PENALTY 6.7", fill="#D4AF37", font=("Ravie", 30))
+iniziale.create_text(600, 500, text="GIOCA", fill="#D4AF37", font=("Ravie", 30, "bold"), tags="gioca")
+ 
