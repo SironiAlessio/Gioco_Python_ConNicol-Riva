@@ -66,4 +66,31 @@ except Exception as errore:
     print("Immagine iniziale non caricata:", errore)
 iniziale.create_text(390, 50, text="SOCCER PENALTY 6.7", fill="#D4AF37", font=("Ravie", 30))
 iniziale.create_text(600, 500, text="GIOCA", fill="#D4AF37", font=("Ravie", 30, "bold"), tags="gioca")
- 
+ # -------------------- SQUADRE --------------------
+squadre = [
+    {"nome": "INTER", "logo": "images.png", "sfondo": "images (4).jpg"},
+    {"nome": "JUVE", "logo": "images (5).jpg", "sfondo": "images (3).jpg"},
+    {"nome": "GALGIANA NEXT GEN", "logo": "Emblema calcistico Galgiana Next Gen.png", "sfondo": "images (2).jpg"},
+]
+indice_squadra = 0
+squadra_avversaria = ""
+
+
+def schermata_squadra():
+    global indice_squadra
+    iniziale.destroy()
+    canvas = tk.Canvas(finestra, width=800, height=600, highlightthickness=0)
+    canvas.pack(fill="both", expand=True)
+    sfondo_id = canvas.create_image(0, 0, anchor="nw")
+    canvas.create_rectangle(0, 0, 800, 105, fill="#102c2a", outline="")
+    canvas.create_text(400, 38, text="SCEGLI LA SQUADRA AVVERSARIA", fill="#D4AF37", font=("Arial", 23, "bold"))
+    canvas.create_text(400, 75, text="Usa le frecce per sfogliare, poi conferma", fill="white", font=("Arial", 12))
+    canvas.create_rectangle(198, 125, 602, 480, fill="#102c2a", outline="#D4AF37", width=2)
+    logo_id = canvas.create_image(400, 278)
+    nome_id = canvas.create_text(400, 423, text="", fill="#D4AF37", font=("Arial", 24, "bold"))
+    canvas.create_text(145, 273, text="‹", fill="#D4AF37", font=("Arial", 38, "bold"), tags="indietro")
+    canvas.create_text(655, 273, text="›", fill="#D4AF37", font=("Arial", 38, "bold"), tags="avanti")
+    contatore = canvas.create_text(400, 493, text="", fill="white", font=("Arial", 11))
+    canvas.create_rectangle(280, 520, 520, 570, fill="#075b3b", outline="#D4AF37", width=2, tags="conferma")
+    canvas.create_text(400, 545, text="CONFERMA SQUADRA", fill="white", font=("Arial", 14, "bold"), tags="conferma")
+    immagini_logo, immagini_sfondo = {}, {}
