@@ -129,3 +129,30 @@ def schermata_squadra():
     canvas.bind("<Return>", conferma)
     canvas.focus_set()
     aggiorna()
+
+    # -------------------- PARTITA --------------------
+def partita():
+    global gol_giocatore, gol_pc, turno, fase, direzione_portiere, tiro_pc
+    campo = tk.Canvas(finestra, width=800, height=600, bg="#164f38", highlightthickness=0)
+    campo.pack(fill="both", expand=True)
+    campo.create_rectangle(0, 0, 800, 82, fill="#102c2a", outline="")
+    campo.create_text(400, 20, text="SOCCER PENALTY 6.7", fill="#D4AF37", font=("Arial", 20, "bold"))
+    punteggio = campo.create_text(400, 53, text="", fill="white", font=("Arial", 17, "bold"))
+ 
+    # Campo e porta
+    for i, y in enumerate(range(90, 570, 60)):
+        campo.create_rectangle(0, y, 800, y + 60, fill="#27804a" if i % 2 == 0 else "#2d8950", outline="")
+    campo.create_rectangle(35, 90, 765, 570, outline="#e9f4e9", width=3)
+    campo.create_rectangle(226, 88, 574, 194, fill="#dce9e7", outline="#405457", width=2)
+    for x in range(240, 570, 18):
+        campo.create_line(x, 90, x, 192, fill="#9db8b2")
+    for y in range(102, 193, 12):
+        campo.create_line(228, y, 572, y, fill="#9db8b2")
+    campo.create_line(220, 198, 220, 80, 580, 80, 580, 198, fill="#263d3b", width=14, capstyle=tk.ROUND, joinstyle=tk.ROUND)
+    campo.create_line(220, 198, 220, 80, 580, 80, 580, 198, fill="#f6f7ed", width=8, capstyle=tk.ROUND, joinstyle=tk.ROUND)
+    campo.create_rectangle(70, 270, 730, 330, fill="#153f32", outline="#b3d3aa", width=2)
+    istruzioni = campo.create_text(400, 300, text="", fill="white", font=("Arial", 14, "bold"), width=620)
+    zone = [280, 400, 520]
+    for x in zone:
+        campo.create_rectangle(x-55, 105, x+55, 190, outline="#D4AF37", width=3, tags="zona")
+    palla = campo.create_oval(390, 480, 410, 500, fill="#f8f8f2", outline="#1f2925", width=2)
