@@ -277,3 +277,40 @@ def partita():
         campo.coords(palla, 390, 480, 410, 500)
         campo.itemconfig(istruzioni, text="IL COMPUTER TIRA! Sposta il portiere con A/D o frecce, poi premi SPAZIO")
         disegna_portiere(zone[direzione_portiere], "#19a86b")
+
+    def tasti(event):
+        global fase, direzione_portiere, gol_pc, gol_giocatore, turno
+        tasto = event.keysym.lower()
+        if fase == "fine" and tasto == "return":
+            stop_audio()
+            gol_giocatore, gol_pc, turno = 0, 0, 1
+            fase = "tiro"
+            mostra_tiratore("tu")
+            aggiorna_punteggio()
+            campo.itemconfig(istruzioni, text="IL TUO TIRO: clicca a sinistra, al centro o a destra nella porta")
+            campo.coords(palla, 390, 480, 410, 500)
+            disegna_portiere(400, "#f4c542")
+            return
+        if fase != "para":
+            return
+        if tasto in ("left", "a"):
+            direzione_portiere = max(0, direzione_portiere-1)
+            disegna_portiere(zone[direzione_portiere], "#19a86b")
+        elif tasto in ("right", "d"):
+            direzione_portiere = min(2, direzione_portiere+1)
+            disegna_portiere(zone[direzione_portiere], "#19a86b")
+        elif tasto in ("space", "return"):
+            campo.coords(palla, zone[tiro_pc]-10, 155, zone[tiro_pc]+10, 175)
+            decisivo = turno >= TURNI and (gol_giocatore != gol_pc)
+            if direzione_portiere == tiro_pc:
+                if not decisivo:
+                    suono("audio_parata")
+                campo.itemconfig(istruzioni, text="GRANDE PARATA! Prossimo rigore.")
+            else:
+                gol_pc += 1
+                if not decisivo:
+                    suono("audio_gol_pc")
+                campo.itemconfig(istruzioni, text="GOL DEL COMPUTER! Prossimo rigore.")
+            aggiorna_punteggio()
+            fase = "attesa_prossimo"
+            finestra.after(1000, prossimo)
