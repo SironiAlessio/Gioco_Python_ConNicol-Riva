@@ -226,5 +226,23 @@ def partita():
         else:
             stop_audio()
             suono("audio_sconfitta")
-            testo = "Ha vinto il computer! Riprova!"
+            testo = "Hai perso! Riprova!"
         campo.itemconfig(istruzioni, text=testo + "\nPremi INVIO per giocare ancora")
+
+        def prossimo():
+            global turno, fase
+        turno += 1
+        if turno > TURNI and gol_giocatore != gol_pc:
+            aggiorna_punteggio()
+            fine_partita()
+        else:
+            fase = "tiro"
+            aggiorna_punteggio()
+            mostra_tiratore("tu")
+            testo = "IL TUO TIRO: clicca a sinistra, al centro o a destra nella porta"
+            if turno > TURNI:
+                testo = "OLTRANZA! Clicca in porta per tirare"
+            campo.itemconfig(istruzioni, text=testo)
+            campo.coords(palla, 390, 480, 410, 500)
+            disegna_portiere(400, "#f4c542")
+            
