@@ -245,4 +245,35 @@ def partita():
             campo.itemconfig(istruzioni, text=testo)
             campo.coords(palla, 390, 480, 410, 500)
             disegna_portiere(400, "#f4c542")
-            
+
+            def tiro_giocatore(event):
+                global fase, gol_giocatore
+        if fase != "tiro":
+            return
+        x = event.x
+        direzione = min(range(3), key=lambda i: abs(x-zone[i]))
+        campo.coords(palla, zone[direzione]-10, 155, zone[direzione]+10, 175)
+        parata = random.randrange(3)
+        disegna_portiere(zone[parata], "#f4c542")
+        if parata == direzione:
+            suono("audio_parata_pc")
+            campo.itemconfig(istruzioni, text="PARATA! Ora tocca al computer tirare.")
+        else:
+            gol_giocatore += 1
+            suono("audio_gol")
+            campo.itemconfig(istruzioni, text="GOOOL! Ora tocca al computer tirare.")
+        aggiorna_punteggio()
+        fase = "attesa_pc"
+        finestra.after(1000, prepara_tiro_pc)
+
+    def prepara_tiro_pc():
+        global fase, tiro_pc, direzione_portiere
+        if fase != "attesa_pc":
+            return
+        tiro_pc = random.randrange(3)
+        direzione_portiere = 1
+        fase = "para"
+        mostra_tiratore("pc")
+        campo.coords(palla, 390, 480, 410, 500)
+        campo.itemconfig(istruzioni, text="IL COMPUTER TIRA! Sposta il portiere con A/D o frecce, poi premi SPAZIO")
+        disegna_portiere(zone[direzione_portiere], "#19a86b")
