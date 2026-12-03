@@ -215,3 +215,16 @@ def partita():
     def mostra_tiratore(chi):
         campo.itemconfig("tiratore_tu", state="normal" if chi == "tu" else "hidden")
         campo.itemconfig("tiratore_pc", state="normal" if chi == "pc" else "hidden")
+
+    def fine_partita():
+        global fase
+        fase = "fine"
+        if gol_giocatore > gol_pc:
+            stop_audio()
+            suono("audio_vittoria")
+            testo = "HAI VINTO! Sei il campione dei rigori!"
+        else:
+            stop_audio()
+            suono("audio_sconfitta")
+            testo = "Ha vinto il computer! Riprova!"
+        campo.itemconfig(istruzioni, text=testo + "\nPremi INVIO per giocare ancora")
