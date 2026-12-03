@@ -314,3 +314,12 @@ def partita():
             aggiorna_punteggio()
             fase = "attesa_prossimo"
             finestra.after(1000, prossimo)
+
+    campo.bind("<Button-1>", tiro_giocatore)
+    finestra.bind("<KeyPress>", tasti)
+    campo.focus_set()
+    campo.itemconfig(istruzioni, text="IL TUO TIRO: clicca a sinistra, al centro o a destra nella porta")
+    aggiorna_punteggio()
+ 
+iniziale.tag_bind("gioca", "<Button-1>", lambda e: schermata_squadra())
+finestra.mainloop()
