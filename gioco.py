@@ -204,3 +204,14 @@ def partita():
 
     gol_giocatore, gol_pc, turno = 0, 0, 1
     fase, direzione_portiere, tiro_pc = "tiro", 1, 0
+
+    def aggiorna_punteggio():
+        if turno <= TURNI:
+            numero = f"Rigore {turno}/{TURNI}"
+        else:
+            numero = f"Oltranza - coppia {turno-TURNI}"
+        campo.itemconfig(punteggio, text=f"Tu {gol_giocatore} - {gol_pc} {squadra_avversaria}   |   {numero}")
+ 
+    def mostra_tiratore(chi):
+        campo.itemconfig("tiratore_tu", state="normal" if chi == "tu" else "hidden")
+        campo.itemconfig("tiratore_pc", state="normal" if chi == "pc" else "hidden")
