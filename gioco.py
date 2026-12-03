@@ -156,7 +156,7 @@ def partita():
     for x in zone:
         campo.create_rectangle(x-55, 105, x+55, 190, outline="#D4AF37", width=3, tags="zona")
     palla = campo.create_oval(390, 480, 410, 500, fill="#f8f8f2", outline="#1f2925", width=2)
-    
+
     # tiratori e portiere
     def omino(x, y, colore, tag):
         campo.create_oval(x-9, y-44, x+9, y-26, fill="#e8b995", outline="#302a26", tags=tag)
@@ -184,3 +184,23 @@ def partita():
     scarpe = [campo.create_line(388, 190, 381, 190, fill="#202a31", width=5, capstyle=tk.ROUND),
               campo.create_line(412, 190, 419, 190, fill="#202a31", width=5, capstyle=tk.ROUND)]
     parti_portiere = [portiere, capelli, corpo] + braccia + guanti + [pantaloncini] + gambe + scarpe
+    
+    def disegna_portiere(x, colore):
+        campo.itemconfig(corpo, fill=colore)
+        for braccio in braccia:
+            campo.itemconfig(braccio, fill=colore)
+        campo.coords(portiere, x-9, 122, x+9, 140)
+        campo.coords(capelli, x-9, 120, x+9, 130)
+        campo.coords(corpo, x-9, 141, x+9, 141, x+12, 165, x-12, 165)
+        campo.coords(braccia[0], x-7, 145, x-20, 158)
+        campo.coords(braccia[1], x+7, 145, x+20, 158)
+        campo.coords(guanti[0], x-24, 154, x-16, 162)
+        campo.coords(guanti[1], x+16, 154, x+24, 162)
+        campo.coords(pantaloncini, x-11, 164, x+11, 164, x+12, 174, x-12, 174)
+        campo.coords(gambe[0], x-6, 172, x-12, 190)
+        campo.coords(gambe[1], x+6, 172, x+12, 190)
+        campo.coords(scarpe[0], x-12, 190, x-20, 190)
+        campo.coords(scarpe[1], x+12, 190, x+20, 190)
+
+    gol_giocatore, gol_pc, turno = 0, 0, 1
+    fase, direzione_portiere, tiro_pc = "tiro", 1, 0
