@@ -156,3 +156,31 @@ def partita():
     for x in zone:
         campo.create_rectangle(x-55, 105, x+55, 190, outline="#D4AF37", width=3, tags="zona")
     palla = campo.create_oval(390, 480, 410, 500, fill="#f8f8f2", outline="#1f2925", width=2)
+    
+    # tiratori e portiere
+    def omino(x, y, colore, tag):
+        campo.create_oval(x-9, y-44, x+9, y-26, fill="#e8b995", outline="#302a26", tags=tag)
+        campo.create_oval(x-9, y-46, x+9, y-36, fill="#302a26", outline="", tags=tag)
+        campo.create_polygon(x-9, y-25, x+9, y-25, x+11, y+2, x-11, y+2, fill=colore, outline="#172d37", tags=tag)
+        campo.create_line(x-7, y-20, x-19, y-6, fill=colore, width=7, capstyle=tk.ROUND, tags=tag)
+        campo.create_line(x+7, y-20, x+17, y-8, fill=colore, width=7, capstyle=tk.ROUND, tags=tag)
+        campo.create_line(x-5, y+9, x-12, y+28, fill="#f3f2e9", width=6, capstyle=tk.ROUND, tags=tag)
+        campo.create_line(x+5, y+9, x+13, y+23, fill="#f3f2e9", width=6, capstyle=tk.ROUND, tags=tag)
+    omino(345, 479, "#1677ff", "tiratore_tu")
+    omino(455, 479, "#e64747", "tiratore_pc")
+    campo.itemconfig("tiratore_pc", state="hidden")
+
+    # Portiere disegnato a forme
+    portiere = campo.create_oval(391, 122, 409, 140, fill="#e8b995", outline="#302a26")
+    capelli = campo.create_oval(391, 120, 409, 130, fill="#302a26", outline="")
+    corpo = campo.create_polygon(391, 141, 409, 141, 412, 165, 388, 165, fill="#f4c542", outline="#172d37")
+    braccia = [campo.create_line(393, 145, 380, 158, fill="#f4c542", width=7, capstyle=tk.ROUND),
+               campo.create_line(407, 145, 420, 158, fill="#f4c542", width=7, capstyle=tk.ROUND)]
+    guanti = [campo.create_oval(376, 154, 384, 162, fill="white", outline="#34464b"),
+              campo.create_oval(416, 154, 424, 162, fill="white", outline="#34464b")]
+    pantaloncini = campo.create_polygon(389, 164, 411, 164, 412, 174, 388, 174, fill="#263746", outline="")
+    gambe = [campo.create_line(394, 172, 388, 190, fill="#f3f2e9", width=6, capstyle=tk.ROUND),
+             campo.create_line(406, 172, 412, 190, fill="#f3f2e9", width=6, capstyle=tk.ROUND)]
+    scarpe = [campo.create_line(388, 190, 381, 190, fill="#202a31", width=5, capstyle=tk.ROUND),
+              campo.create_line(412, 190, 419, 190, fill="#202a31", width=5, capstyle=tk.ROUND)]
+    parti_portiere = [portiere, capelli, corpo] + braccia + guanti + [pantaloncini] + gambe + scarpe
