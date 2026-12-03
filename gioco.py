@@ -229,8 +229,8 @@ def partita():
             testo = "Hai perso! Riprova!"
         campo.itemconfig(istruzioni, text=testo + "\nPremi INVIO per giocare ancora")
 
-        def prossimo():
-            global turno, fase
+    def prossimo():
+        global turno, fase
         turno += 1
         if turno > TURNI and gol_giocatore != gol_pc:
             aggiorna_punteggio()
@@ -246,8 +246,8 @@ def partita():
             campo.coords(palla, 390, 480, 410, 500)
             disegna_portiere(400, "#f4c542")
 
-            def tiro_giocatore(event):
-                global fase, gol_giocatore
+    def tiro_giocatore(event):
+        global fase, gol_giocatore
         if fase != "tiro":
             return
         x = event.x
